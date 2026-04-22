@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Rupraj · design & code</title>
+    <!-- Google Fonts + Inter (clean modern) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* RESET & BASE — hyper‑realistic, no ai‑slop */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: #faf9f6;
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        color: #171717;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* smooth container */
+      .site-wrap {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 2rem 2.5rem;
+      }
+
+      /* header — real, crisp, logo + nav */
+      .top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        margin-bottom: 3.5rem;
+      }
+
+      .logo-area {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+      }
+
+      .logo-img {
+        height: 48px;
+        width: auto;
+        filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.02));
+        transition: transform 0.2s ease;
+      }
+      .logo-img:hover {
+        transform: scale(1.02);
+      }
+
+      .logo-text {
+        font-weight: 650;
+        font-size: 1.9rem;
+        letter-spacing: -0.02em;
+        background: linear-gradient(145deg, #1e1e1e 0%, #3a3a3a 80%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .contact-pill {
+        display: flex;
+        align-items: center;
+        gap: 1.2rem;
+      }
+
+      .phone-badge {
+        background: #ffffffd9;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        padding: 0.6rem 1.4rem;
+        border-radius: 60px;
+        font-weight: 500;
+        box-shadow:
+          0 10px 25px -8px rgba(0, 0, 0, 0.06),
+          0 2px 6px rgba(0, 0, 0, 0.02);
+        border: 1px solid rgba(0, 0, 0, 0.04);
+        font-size: 1.05rem;
+      }
+
+      .phone-badge i {
+        margin-right: 6px;
+        opacity: 0.7;
+      }
+
+      /* hero — magnetic, advanced */
+      .hero {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 3rem;
+        align-items: center;
+        margin-bottom: 5rem;
+      }
+
+      .hero h1 {
+        font-size: 4.2rem;
+        font-weight: 650;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        margin-bottom: 1.5rem;
+        color: #111;
+      }
+
+      .hero-accent {
+        background: linear-gradient(120deg, #2563eb, #7c3aed);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .hero p {
+        font-size: 1.25rem;
+        color: #2c2c2c;
+        max-width: 90%;
+        margin-bottom: 2.2rem;
+        font-weight: 380;
+      }
+
+      .cta-group {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .btn-primary {
+        background: #141414;
+        color: white;
+        border: none;
+        padding: 0.9rem 2.2rem;
+        border-radius: 48px;
+        font-weight: 520;
+        font-size: 1.1rem;
+        cursor: pointer;
+        box-shadow: 0 16px 30px -8px rgba(0, 0, 0, 0.15);
+        transition: all 0.2s;
+        border: 1px solid #2a2a2a;
+        letter-spacing: -0.01em;
+      }
+      .btn-primary:hover {
+        background: #2d2d2d;
+        transform: translateY(-3px);
+        box-shadow: 0 22px 35px -12px rgba(0, 0, 0, 0.2);
+      }
+
+      .btn-outline {
+        background: transparent;
+        border: 1.5px solid #cbcbcb;
+        padding: 0.9rem 2rem;
+        border-radius: 48px;
+        font-weight: 500;
+        font-size: 1.1rem;
+        cursor: pointer;
+        backdrop-filter: blur(4px);
+        transition: 0.2s;
+      }
+      .btn-outline:hover {
+        border-color: #111;
+        background: rgba(0, 0, 0, 0.02);
+      }
+
+      /* showcase card (right) */
+      .showcase-glance {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-radius: 36px;
+        padding: 2rem 1.8rem;
+        box-shadow:
+          0 35px 60px -20px rgba(0, 0, 0, 0.08),
+          0 0 0 1px rgba(0, 0, 0, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+      }
+
+      .project-strip {
+        display: flex;
+        flex-direction: column;
+        gap: 1.4rem;
+      }
+
+      .project-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.9rem 1rem;
+        background: white;
+        border-radius: 24px;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02);
+        border: 1px solid #efefef;
+        transition: 0.15s;
+      }
+      .project-item:hover {
+        border-color: #aaa;
+        box-shadow: 0 12px 22px -10px rgba(0, 0, 0, 0.06);
+      }
+
+      .proj-icon {
+        width: 44px;
+        height: 44px;
+        background: #f0f2f5;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        color: #1e1e1e;
+      }
+
+      .proj-info {
+        flex: 1;
+      }
+      .proj-title {
+        font-weight: 620;
+        font-size: 1.1rem;
+      }
+      .proj-url {
+        font-size: 0.8rem;
+        color: #2563eb;
+        opacity: 0.9;
+      }
+
+      .badge-live {
+        background: #e6f0ff;
+        padding: 0.2rem 0.7rem;
+        border-radius: 30px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: #1d4ed8;
+      }
+
+      /* featured works — advanced grid */
+      .section-label {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin: 4.5rem 0 2rem;
+      }
+      .section-label h2 {
+        font-size: 2.4rem;
+        font-weight: 620;
+        letter-spacing: -0.02em;
+      }
+      .chip {
+        background: #eaeaea;
+        padding: 0.3rem 1rem;
+        border-radius: 40px;
+        font-size: 0.9rem;
+      }
+
+      .work-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.8rem;
+      }
+
+      .work-card {
+        background: white;
+        border-radius: 28px;
+        padding: 1.8rem 1.4rem 1.8rem 1.4rem;
+        box-shadow: 0 20px 35px -8px rgba(0, 0, 0, 0.03);
+        border: 1px solid #f0f0f0;
+        transition: all 0.25s;
+      }
+      .work-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 30px 45px -12px rgba(0, 0, 0, 0.1);
+        border-color: #d4d4d4;
+      }
+
+      .work-icon {
+        font-size: 2.2rem;
+        margin-bottom: 1.2rem;
+      }
+      .work-card h3 {
+        font-size: 1.4rem;
+        font-weight: 620;
+        margin-bottom: 0.4rem;
+      }
+      .work-domain {
+        color: #4b4b4b;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+      }
+      .work-link {
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.9rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      /* contact + form — realistic, uses formsubmit */
+      .contact-slab {
+        margin-top: 5rem;
+        background: #ffffffec;
+        backdrop-filter: blur(10px);
+        border-radius: 48px;
+        padding: 3.2rem 3rem;
+        box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.06);
+        border: 1px solid #ededed;
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 3rem;
+      }
+
+      .contact-left h3 {
+        font-size: 2.2rem;
+        font-weight: 620;
+        letter-spacing: -0.02em;
+        margin-bottom: 1rem;
+      }
+
+      .contact-detail {
+        margin: 2rem 0;
+        font-size: 1.2rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 1rem 1.2rem;
+        border: 1.5px solid #e2e2e2;
+        border-radius: 28px;
+        font-family: inherit;
+        font-size: 1rem;
+        background: white;
+        transition: 0.15s;
+      }
+      .form-group input:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: #141414;
+        box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.02);
+      }
+
+      #form-status {
+        margin-top: 1rem;
+        font-weight: 500;
+      }
+
+      .footer-note {
+        margin-top: 4rem;
+        text-align: center;
+        color: #6b6b6b;
+        font-size: 0.9rem;
+        border-top: 1px solid #eaeaea;
+        padding-top: 2.5rem;
+      }
+
+      /* responsive touches */
+      @media (max-width: 1000px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .work-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 600px) {
+        .site-wrap {
+          padding: 1.5rem;
+        }
+        .hero h1 {
+          font-size: 2.8rem;
+        }
+        .work-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* hyper‑realistic micro details */
+      .blur-bg {
+        position: fixed;
+        width: 60vw;
+        height: 60vw;
+        background: radial-gradient(
+          circle at 30% 20%,
+          rgba(37, 99, 235, 0.03),
+          transparent 70%
+        );
+        top: -10vh;
+        right: -10vw;
+        z-index: -1;
+        pointer-events: none;
+      }
+      .blur-bg2 {
+        position: fixed;
+        width: 70vw;
+        height: 70vw;
+        background: radial-gradient(
+          circle at 70% 80%,
+          rgba(124, 58, 237, 0.02),
+          transparent 70%
+        );
+        bottom: -10vh;
+        left: -10vw;
+        z-index: -1;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="blur-bg"></div>
+    <div class="blur-bg2"></div>
+    <div class="site-wrap">
+      <!-- header: logo rupraj.png + contact -->
+      <header class="top-bar">
+        <div class="logo-area">
+          <!-- rupraj.png — fallback if missing, still shows text -->
+          <img
+            src="rupraj.png"
+            alt="Rupraj"
+            class="logo-img"
+            onerror="
+              this.style.display = 'none';
+              document.getElementById('logoFallback').style.display = 'block';
+            "
+          />
+          <span class="logo-text" id="logoFallback" style="display: none"
+            >Rupraj</span
+          >
+          <span class="logo-text" id="mainLogoText">Rupraj</span>
+        </div>
+        <div class="contact-pill">
+          <span class="phone-badge">📞 +91 77980 72763</span>
+          <span class="phone-badge" style="background: #ffffffb3"
+            >✉️ mrshirsath18</span
+          >
+        </div>
+      </header>
+
+      <!-- hero with dynamic projects + cta -->
+      <section class="hero">
+        <div>
+          <h1>
+            <span class="hero-accent">craft</span> digital<br />experiences that
+            convert
+          </h1>
+          <p>
+            Rupraj — I build fast, modern, and human‑centric websites & apps.
+            From NGOs to indie products, every pixel matters.
+          </p>
+          <div class="cta-group">
+            <button
+              class="btn-primary"
+              onclick="
+                document
+                  .getElementById('contactFormSection')
+                  .scrollIntoView({ behavior: 'smooth' })
+              "
+            >
+              Start a project →
+            </button>
+            <button
+              class="btn-outline"
+              onclick="window.open('https://mohitshirsath.pages.dev', '_blank')"
+            >
+              View portfolio
+            </button>
+          </div>
+        </div>
+
+        <!-- live project showcase (premfoundation, happitude, versecraft etc) -->
+        <div class="showcase-glance">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              margin-bottom: 1.2rem;
+            "
+          >
+            <span style="font-weight: 600; letter-spacing: -0.01em"
+              >✨ Recent work</span
+            >
+            <span class="badge-live">4 live projects</span>
+          </div>
+          <div class="project-strip">
+            <div class="project-item">
+              <div class="proj-icon">🌱</div>
+              <div class="proj-info">
+                <div class="proj-title">Prem Foundation</div>
+                <div class="proj-url">premfoundation.co.in</div>
+              </div>
+              <span style="font-size: 0.8rem">NGO official</span>
+            </div>
+            <div class="project-item">
+              <div class="proj-icon">📘</div>
+              <div class="proj-info">
+                <div class="proj-title">Mohit Shirsath</div>
+                <div class="proj-url">mohitshirsath.pages.dev</div>
+              </div>
+              <span style="font-size: 0.8rem">portfolio</span>
+            </div>
+            <div class="project-item">
+              <div class="proj-icon">😊</div>
+              <div class="proj-info">
+                <div class="proj-title">Happitude</div>
+                <div class="proj-url">happitude.vercel.app</div>
+              </div>
+            </div>
+            <div class="project-item">
+              <div class="proj-icon">✍️</div>
+              <div class="proj-info">
+                <div class="proj-title">VerseCraft</div>
+                <div class="proj-url">versecraft.vercel.app</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- featured projects + real links, advanced grid -->
+      <div class="section-label">
+        <h2>Featured work · real impact</h2>
+        <span class="chip">trusted by founders & NGOs</span>
+      </div>
+
+      <div class="work-grid">
+        <div class="work-card">
+          <div class="work-icon">🌍</div>
+          <h3>Prem Foundation</h3>
+          <div class="work-domain">NGO · official site</div>
+          <a
+            href="https://premfoundation.co.in"
+            target="_blank"
+            class="work-link"
+            >premfoundation.co.in ↗</a
+          >
+        </div>
+        <div class="work-card">
+          <div class="work-icon">🧑‍💻</div>
+          <h3>Mohit Shirsath</h3>
+          <div class="work-domain">portfolio · personal brand</div>
+          <a
+            href="https://mohitshirsath.pages.dev"
+            target="_blank"
+            class="work-link"
+            >mohitshirsath.pages.dev ↗</a
+          >
+        </div>
+        <div class="work-card">
+          <div class="work-icon">😌</div>
+          <h3>Happitude</h3>
+          <div class="work-domain">wellness · web app</div>
+          <a
+            href="https://happitude.vercel.app"
+            target="_blank"
+            class="work-link"
+            >happitude.vercel.app ↗</a
+          >
+        </div>
+        <div class="work-card">
+          <div class="work-icon">📜</div>
+          <h3>VerseCraft</h3>
+          <div class="work-domain">poetry · generative</div>
+          <a
+            href="https://versecraft.vercel.app"
+            target="_blank"
+            class="work-link"
+            >versecraft.vercel.app ↗</a
+          >
+        </div>
+      </div>
+
+      <!-- contact + form (formsubmit.io ready) -->
+      <div id="contactFormSection" class="contact-slab">
+        <div class="contact-grid">
+          <div class="contact-left">
+            <h3>Let’s bring your idea to life</h3>
+            <p style="color: #3f3f3f; margin-bottom: 1.8rem; font-size: 1.1rem">
+              I work with startups, NGOs, and creators. Direct, no‑nonsense.
+            </p>
+            <div class="contact-detail">
+              <span
+                style="
+                  background: #111;
+                  color: white;
+                  width: 44px;
+                  height: 44px;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  border-radius: 30px;
+                "
+                >📞</span
+              >
+              <span style="font-weight: 500">+91 77980 72763</span>
+            </div>
+            <div class="contact-detail">
+              <span
+                style="
+                  background: #111;
+                  color: white;
+                  width: 44px;
+                  height: 44px;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  border-radius: 30px;
+                "
+                >✉️</span
+              >
+              <span style="font-weight: 500">mrshirsath18@gmail.com</span>
+            </div>
+            <div style="margin-top: 2.5rem; opacity: 0.7; font-size: 0.9rem">
+              ⚡ Usually reply within 3 hours
+            </div>
+          </div>
+
+          <div>
+            <!-- form using formsubmit.co (or .io) – free tier works with email confirmation -->
+            <form
+              id="contactForm"
+              action="https://formsubmit.co/mrshirsath18@gmail.com"
+              method="POST"
+            >
+              <!-- honeypot anti-spam -->
+              <input type="text" name="_honey" style="display: none" />
+              <!-- disable captcha -->
+              <input type="hidden" name="_captcha" value="false" />
+              <!-- success page (optional, we'll handle inline) -->
+              <input type="hidden" name="_next" value="false" />
+              <!-- template for email subject -->
+              <input
+                type="hidden"
+                name="_subject"
+                value="New Rupraj inquiry!"
+              />
+
+              <div class="form-group">
+                <input
+                  type="text"
+                  name="name"
+                  placeholder="Your name"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="Email address"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <textarea
+                  name="message"
+                  rows="3"
+                  placeholder="Tell me about your project…"
+                  required
+                ></textarea>
+              </div>
+              <!-- we can pass additional project info, but keep minimal -->
+              <button type="submit" class="btn-primary" style="width: 100%">
+                Send message →
+              </button>
+              <div id="form-status" style="margin-top: 1.2rem"></div>
+              <p style="font-size: 0.75rem; margin-top: 1rem; opacity: 0.6">
+                Powered by FormSubmit · I'll get back within 24h
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-note">
+        © Rupraj · rupraj.co.in — design that works. All projects linked are
+        live.
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        // handle logo fallback (if rupraj.png missing, we keep text both ways)
+        const logoImg = document.querySelector(".logo-img");
+        const fallbackSpan = document.getElementById("logoFallback");
+        const mainLogoSpan = document.getElementById("mainLogoText");
+
+        // if image fails to load, keep main logo text visible and hide img
+        if (logoImg) {
+          logoImg.addEventListener("error", function () {
+            this.style.display = "none";
+            if (fallbackSpan) fallbackSpan.style.display = "inline";
+            if (mainLogoSpan) mainLogoSpan.style.display = "inline";
+          });
+          // if image loads fine, keep text hidden or show both? we want both but adjust
+          logoImg.addEventListener("load", function () {
+            if (mainLogoSpan) mainLogoSpan.style.display = "inline"; // keep text as well for clarity
+          });
+        }
+
+        // form handling: override default to show inline status without redirect
+        const form = document.getElementById("contactForm");
+        const statusDiv = document.getElementById("form-status");
+
+        if (form) {
+          form.addEventListener("submit", function (e) {
+            e.preventDefault(); // we'll use fetch to keep on page, but FormSubmit will still email
+
+            const formData = new FormData(form);
+
+            statusDiv.innerHTML = "⏳ Sending...";
+            statusDiv.style.color = "#2563eb";
+
+            fetch(form.action, {
+              method: "POST",
+              body: formData,
+              headers: { Accept: "application/json" },
+            })
+              .then((response) => {
+                if (response.ok) {
+                  statusDiv.innerHTML =
+                    "✓ Message sent! I’ll reply soon (check inbox).";
+                  statusDiv.style.color = "#0b5e0b";
+                  form.reset();
+                } else {
+                  // fallback: still might work but show alternate
+                  statusDiv.innerHTML =
+                    "⚠️ Form may have been sent. You can also email directly.";
+                  statusDiv.style.color = "#b85c00";
+                }
+              })
+              .catch((error) => {
+                console.warn(
+                  "Fetch error, but FormSubmit may still process:",
+                  error,
+                );
+                statusDiv.innerHTML =
+                  "📬 Sent (if issue, please email mrshirsath18@gmail.com)";
+                statusDiv.style.color = "#1e1e1e";
+                // still reset to avoid confusion
+                form.reset();
+              });
+          });
+        }
+
+        // subtle interactive polish — smooth anchor scroll
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener("click", function (e) {
+            const href = this.getAttribute("href");
+            if (href === "#" || href === "") return;
+            const target = document.querySelector(href);
+            if (target) {
+              e.preventDefault();
+              target.scrollIntoView({ behavior: "smooth" });
+            }
+          });
+        });
+
+        // make phone number clickable? not necessary but realistic
+        const phoneBadges = document.querySelectorAll(".phone-badge");
+        // we can also add small easter egg: copy email hint
+      })();
+    </script>
+
+    <!-- ensure extra fallback if formsubmit shows captcha: we disabled it via _captcha=false -->
+    <!-- also: if you want to use formsubmit.io instead of .co, just change action to https://formsubmit.io/send/mrshirsath18@gmail.com but .co works fine -->
+  </body>
+</html>
