@@ -813,7 +813,7 @@
         }
       }
 
-      /* ==================== TECH STACK ==================== */
+      /* ==================== TECH STACK - FIXED LAYOUT ==================== */
       .tech-stack-section {
         padding: 40px 0;
         border-top: 1.5px solid var(--border-light);
@@ -822,6 +822,9 @@
         transition:
           background 0.4s,
           border-color 0.4s;
+        min-height: 120px;
+        display: flex;
+        align-items: center;
       }
       .tech-stack-container {
         display: flex;
@@ -829,6 +832,7 @@
         justify-content: center;
         gap: 40px;
         flex-wrap: wrap;
+        width: 100%;
       }
       .tech-label {
         font-weight: 700;
@@ -836,6 +840,7 @@
         text-transform: uppercase;
         letter-spacing: 1px;
         font-size: 14px;
+        flex-shrink: 0;
       }
       .tech-rotator {
         display: flex;
@@ -843,6 +848,8 @@
         gap: 30px;
         flex-wrap: wrap;
         justify-content: center;
+        min-height: 48px;
+        position: relative;
       }
       .tech-item {
         font-size: clamp(18px, 3vw, 24px);
@@ -856,14 +863,42 @@
         background-clip: text;
         color: transparent;
         opacity: 0.4;
-        transition: all 0.5s;
+        transition: opacity 0.5s ease;
+        display: inline-block;
+        height: 40px;
+        line-height: 40px;
+        padding: 0 4px;
       }
       .tech-item.active {
         opacity: 1;
-        font-size: clamp(24px, 4vw, 32px);
+        font-size: clamp(28px, 4vw, 38px);
         background: var(--accent-gradient);
         -webkit-background-clip: text;
         background-clip: text;
+        height: 50px;
+        line-height: 50px;
+      }
+
+      /* Fix container height to prevent layout shift */
+      .tech-rotator {
+        min-height: 55px;
+      }
+
+      @media (max-width: 600px) {
+        .tech-rotator {
+          min-height: 45px;
+          gap: 16px;
+        }
+        .tech-item {
+          height: 32px;
+          line-height: 32px;
+          font-size: 16px;
+        }
+        .tech-item.active {
+          height: 40px;
+          line-height: 40px;
+          font-size: 24px;
+        }
       }
 
       /* ==================== SERVICES ==================== */
@@ -1043,7 +1078,7 @@
         }
       }
 
-      /* ==================== TESTIMONIALS (Client Focus) ==================== */
+      /* ==================== TESTIMONIALS ==================== */
       .testimonials {
         padding: clamp(60px, 10vw, 100px) 0;
         background: var(--bg-body);
@@ -1583,7 +1618,7 @@
         </div>
       </section>
 
-      <!-- Tech Stack Rotator -->
+      <!-- Tech Stack Rotator - FIXED LAYOUT -->
       <section class="tech-stack-section">
         <div class="container">
           <div class="tech-stack-container">
@@ -1794,7 +1829,7 @@
         </div>
       </section>
 
-      <!-- Clients / Partners Section (Replaces Intern Hiring) -->
+      <!-- Clients / Partners Section -->
       <section id="clients" class="clients-section">
         <div class="container">
           <div class="section-header" data-aos="fade-up">
@@ -1816,7 +1851,7 @@
         </div>
       </section>
 
-      <!-- Testimonials (Client Focus) -->
+      <!-- Testimonials -->
       <section class="testimonials">
         <div class="container">
           <div class="section-header" data-aos="fade-up">
@@ -2105,7 +2140,7 @@
           }, 500);
         });
 
-        // Tech Stack Rotator
+        // Tech Stack Rotator - FIXED without layout shift
         const techItems = document.querySelectorAll(".tech-item");
         let currentTech = 0;
         let rotatorInterval = setInterval(() => {
@@ -2267,7 +2302,7 @@
           });
         }
 
-        // ========== DARK MODE TOGGLE ==========
+        // Dark Mode Toggle
         const themeToggle = document.getElementById("themeToggle");
         const currentTheme = localStorage.getItem("theme") || "light";
 
